@@ -1,4 +1,5 @@
 import { ProductCard } from "@/app/components/ProductCard";
+import { Counter } from "@/app/components/Counter";
 import { Product } from "@/app/types/product";
 
 const sampleProduct: Product = {
@@ -23,6 +24,8 @@ export default function Home() {
       </div>
 
       <ProductCard product={sampleProduct} />
+
+      <Counter />
     </main>
   );
 }
