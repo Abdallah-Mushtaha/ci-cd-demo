@@ -1,0 +1,36 @@
+name: CI Pipeline
+
+# حدد متى يعمل هذا الـ Pipeline (عند عمل Push أو Pull Request على فرع main)
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. سحب الكود من المستودع
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. إعداد بيئة Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      # 3. تثبيت الحزم (Dependencies)
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. تشغيل فحص الـ Lint والتأكد من صحة الـ TypeScript
+      - name: Run Lint & Type Check
+        run: npm run lint
+
+      # 5. اختبار بناء المشروع (Build) للتأكد من عدم وجود أخطاء تكسر التطبيق
+      - name: Build Project
+        run: npm run build
